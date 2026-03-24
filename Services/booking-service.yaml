@@ -2,19 +2,22 @@ spring:
   mvc:
     problemdetails:
       enabled: true
-  data:
-    mongodb:
-      uri: mongodb+srv://sahandhanujaya18:nR9xBKSBahjwjMGS@cluster-erp.e1dqwi1.mongodb.net/borrow_db?retryWrites=true&w=majority
-      database: borrow_db
 
-management:
-  health:
-    mongo:
-      enabled: false
+  datasource:
+    url: jdbc:mysql://localhost:3306/booking_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: Ijse@123
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
 
 server:
   port: 0
 
 eureka:
   instance:
-    instanceId: ${spring.application.name}:${random.value}
+    instanceId: ${spring.application.name}:${vcap.application.instance_id:${spring.application.instance_id:${random.value}}}
