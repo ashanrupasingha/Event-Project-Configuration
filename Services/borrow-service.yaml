@@ -1,0 +1,20 @@
+spring:
+  mvc:
+    problemdetails:
+      enabled: true
+  data:
+    mongodb:
+      uri: mongodb+srv://sahandhanujaya18:nR9xBKSBahjwjMGS@cluster-erp.e1dqwi1.mongodb.net/borrow_db?retryWrites=true&w=majority
+      database: borrow_db
+
+management:
+  health:
+    mongo:
+      enabled: false
+
+server:
+  port: 0
+
+eureka:
+  instance:
+    instanceId: ${spring.application.name}:${random.value}
